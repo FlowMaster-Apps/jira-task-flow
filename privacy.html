@@ -4,15 +4,16 @@
 <style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px}code{background:rgba(127,127,127,.18);padding:1px 5px;border-radius:4px}h1{font-size:1.6em}h2{font-size:1.2em;margin-top:1.6em}a{color:inherit}</style>
 </head><body><p><a href="./">← Jira Task Flow</a></p>
 <h1>Политика конфиденциальности Jira Task Flow</h1>
-<p><i>Последнее обновление: 23 октября 2026</i></p>
+<p><i>Последнее обновление: 23 декабря 2026</i></p>
 <p>Jira Task Flow — расширение для браузера Chrome, которое показывает жизненный цикл задач и эпиков Jira (шкала стадий, блокировки) и таблицы по JQL-запросам. Оно работает целиком в вашем браузере.</p>
 <h2>Какие данные обрабатывает расширение</h2>
 <ul>
 <li><b>Данные вашей Jira</b> (задачи, статусы, история изменений, имена сотрудников, поля). Расширение запрашивает их у вашей Jira по адресу, который вы сами указали в настройках, от вашего имени (с вашей сессией в браузере) и показывает на экране. Расширение не читает другие сайты и вкладки.</li>
 <li><b>Настройки расширения</b>: адрес Jira, выбранные поля, срезы (запросы, колонки, правила подсветки), таблица ролей, которую вы ввели вручную. Они хранятся в локальном хранилище браузера (<code>chrome.storage.local</code>) на вашем компьютере.</li>
-<li><b>Данные лицензии</b>: случайный идентификатор установки, дата начала пробного периода и ключ активации. Ключ хранится только локально и проверяется внутри расширения без обращения к серверу. Идентификатор установки и дата начала пробного периода сохраняются в синхронизации Chrome (<code>chrome.storage.sync</code>), чтобы пробный период не начинался заново на других ваших устройствах; синхронизацией управляет сам Chrome и ваш аккаунт Google, разработчик к ним доступа не имеет.</li>
+<li><b>Токен Jira</b> (необязательно, только если вы его ввели): Personal Access Token для Jira, где вход по токену. Хранится во временном хранилище сессии браузера (<code>chrome.storage.session</code>), а если вы отметили «Запомнить на этом компьютере» — в локальном хранилище браузера. Отправляется только в вашу Jira, в файл настроек не попадает, удаляется кнопкой «Удалить токен».</li>
 <li><b>Список открытых вкладок «Обзора»</b> (только ключи задач, например PROJ-123) хранится локально в браузере, чтобы вкладки восстанавливались после перезапуска.</li>
-<li><b>Временный кэш открытых задач</b>: чтобы вкладки «Обзора» переключались без повторных запросов, данные открытых задач держатся в памяти страницы и во временном хранилище сессии браузера (<code>chrome.storage.session</code>). Оно не пишется на диск и очищается при закрытии браузера.</li>
+<li><b>Кэш открытых задач «Обзора»</b>: чтобы вкладки «Обзора» переключались и открывались без повторных запросов, полные данные открытых задач держатся в памяти страницы и во временном хранилище сессии браузера (<code>chrome.storage.session</code>, очищается при закрытии браузера). Кроме того, облегчённая копия последних 40 открытых эпиков (без описаний, комментариев и авторов; из имён остаётся только исполнитель задачи — по нему группируется шкала) хранится в локальном хранилище браузера (<code>chrome.storage.local</code>), чтобы после перезапуска браузера экран открывался сразу; при открытии он тут же обновляется из Jira. Кэш никуда не отправляется и удаляется вместе с расширением.</li>
+<li><b>Кэш «Журнала блокировок»</b>: последний собранный журнал (ключи и названия задач, статусы, этапы, причины и комментарии к флажкам, даты; без имён людей) хранится во временном хранилище сессии и в локальном хранилище браузера (<code>chrome.storage.local</code>), чтобы журнал открывался сразу; затем он тихо догружает из Jira только изменившееся. Никуда не отправляется и удаляется вместе с расширением.</li>
 </ul>
 <h2>Что мы не делаем</h2>
 <ul>
@@ -28,26 +29,24 @@
 </ul>
 <h2>Экспорт настроек</h2>
 <p>Файл настроек, который вы скачиваете, содержит срезы, роли и сопоставление полей. Адрес Jira в него не попадает. Что с файлом делать дальше (например, передавать коллегам), решаете вы. Имена в таблице ролей — персональные данные, учитывайте это, если делитесь файлом.</p>
-<h2>Оплата</h2>
-<p>Платежи не проходят через расширение. Если вы покупаете ключ активации, сведения об оплате вы сообщаете разработчику сами (например, в Telegram), и они используются только для выдачи ключа.</p>
 <h2>Удаление данных</h2>
 <p>Все данные хранятся в вашем браузере. Они удаляются вместе с расширением.</p>
 <h2>Изменения политики</h2>
 <p>Если политика изменится, новая версия будет опубликована на этой странице, а дата обновления изменится.</p>
 <h2>Контакты</h2>
-<p>Вопросы: flecks_usage0y@icloud.com</p>
+<p>Вопросы: hello.jtf@icloud.com</p>
 <p>Разработчик: FlowMaster</p>
 <hr>
 <h1>Privacy Policy — Jira Task Flow</h1>
-<p><i>Last updated: October 23, 2026</i></p>
+<p><i>Last updated: December 23, 2026</i></p>
 <p>Jira Task Flow is a Chrome extension that shows the lifecycle of Jira issues and epics (stage timeline, blocks) and JQL-based tables. It runs entirely in your browser.</p>
 <h2>Data the extension processes</h2>
 <ul>
 <li><b>Your Jira data</b> (issues, statuses, change history, people's names, fields). The extension requests it from your Jira at the address you entered in the settings, using your own browser session, and displays it on screen. It does not read other websites or tabs.</li>
 <li><b>Extension settings</b>: Jira address, selected fields, views (queries, columns, highlighting rules), a role table you entered manually. They are stored locally in your browser (<code>chrome.storage.local</code>).</li>
-<li><b>License data</b>: a random installation ID, the trial start date and an activation key. The key is stored locally and verified inside the extension without contacting any server. The installation ID and trial start date are kept in Chrome sync (<code>chrome.storage.sync</code>) so the trial does not restart on your other devices; sync is handled by Chrome and your Google account, and the developer has no access to it.</li>
 <li><b>List of open Overview tabs</b> (issue keys only, e.g. PROJ-123) is stored locally in the browser so that tabs are restored after a restart.</li>
-<li><b>Temporary cache of opened issues</b>: so that the Overview tabs switch without new requests, the data of opened issues is kept in page memory and in the browser's session storage (<code>chrome.storage.session</code>). It is not written to disk and is cleared when the browser is closed.</li>
+<li><b>Cache of opened Overview issues</b>: so that the Overview tabs switch and open without new requests, the full data of opened issues is kept in page memory and in the browser's session storage (<code>chrome.storage.session</code>, cleared when the browser is closed). In addition, a reduced copy of the last 40 opened epics (without descriptions, comments or authors; the only name kept is the issue assignee, used to group the timeline) is kept in the browser's local storage (<code>chrome.storage.local</code>) so the screen opens instantly after a browser restart; it is refreshed from Jira right away. The cache is never sent anywhere and is removed together with the extension.</li>
+<li><b>Blocks journal cache</b>: the last built journal (issue keys and titles, statuses, stages, flag reasons and comments, dates; no people's names) is kept in session storage and in the browser's local storage (<code>chrome.storage.local</code>) so the journal opens instantly; then only what changed is quietly loaded from Jira. It is never sent anywhere and is removed together with the extension.</li>
 </ul>
 <h2>What we do not do</h2>
 <ul>
@@ -63,13 +62,11 @@
 </ul>
 <h2>Settings export</h2>
 <p>The settings file you download contains views, roles and field mappings. The Jira address is not included. What you do with the file is up to you. Names in the role table are personal data, so keep that in mind if you share the file.</p>
-<h2>Payments</h2>
-<p>Payments do not go through the extension. If you buy an activation key, you send payment details to the developer yourself (for example, via Telegram); they are used only to issue the key.</p>
 <h2>Data deletion</h2>
 <p>All data is stored in your browser and is removed together with the extension.</p>
 <h2>Changes</h2>
 <p>If this policy changes, the new version will be published on this page and the date above will be updated.</p>
 <h2>Contact</h2>
-<p>Questions: flecks_usage0y@icloud.com</p>
+<p>Questions: hello.jtf@icloud.com</p>
 <p>Developer: FlowMaster</p>
 </body></html>
