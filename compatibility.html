@@ -4,21 +4,34 @@
 <style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px}code{background:rgba(127,127,127,.18);padding:1px 5px;border-radius:4px}h1{font-size:1.6em}h2{font-size:1.2em;margin-top:1.6em}a{color:inherit}</style>
 </head><body><p><a href="./">← Jira Task Flow</a></p>
 <h1>Совместимость с версиями Jira</h1>
-<p>Расширение проверено на <b>Jira Server / Data Center 10.3.x</b> (REST API v2, вход через сессию браузера).</p>
-<p>На других версиях оно может работать, но это не проверено: часть полей и ответов API отличается между версиями.</p>
+<p>Расширение проверено на <b>Jira Server / Data Center 10.3.x</b> (REST API v2, вход через сессию браузера или Personal Access Token).</p>
+<p>К <b>Jira Cloud</b> (адреса <code>*.atlassian.net</code>) расширение тоже подключается через сессию браузера и учитывает её отличия: другой адрес поиска и связь задач с эпиком через поле «Родитель».</p>
+<p>На других версиях и в Cloud часть полей и ответов API отличается, поэтому что-то может работать иначе. Если так, пришлите отчёт о совместимости.</p>
 <h2>Если что-то не работает</h2>
 <ol>
 <li>Откройте Настройки → «Подключение» → «Подключиться и проверить».</li>
-<li>Нажмите «Скопировать отчёт» под блоком «Отчёт о совместимости».</li>
-<li>Пришлите отчёт вместе с описанием проблемы.</li>
+<li>Под блоком «Отчёт о совместимости» нажмите «Отправить разработчику»: откроется ваша почтовая программа с готовым письмом. Или нажмите «Скопировать отчёт» и пришлите его на hello.jtf@icloud.com.</li>
+<li>Добавьте пару слов о том, что не так.</li>
 </ol>
-<p>В отчёте только версия Jira, найденные поля и текст ошибок. Адреса Jira, имён и содержимого задач в нём нет.</p>
+<p>В отчёте версия и тип Jira, есть ли вход, найденные поля, число типов связей, версия расширения и коды ошибок. Адреса Jira, токена, имён и содержимого задач в нём нет.</p>
 <h2>Что проверяем в первую очередь на других версиях</h2>
 <ul>
 <li>версия и тип развёртывания (Server, Data Center, Cloud);</li>
-<li>поле Epic Link и поле флажка;</li>
+<li>поле Epic Link (в Cloud — поле «Родитель») и поле флажка;</li>
 <li>история статусов (changelog) и категории статусов;</li>
 <li>связи между задачами (для вложенных эпиков);</li>
 <li>кодировка и формат дат в кастомных полях.</li>
 </ul>
+<hr>
+<h1>Jira compatibility</h1>
+<p>The extension is tested on <b>Jira Server / Data Center 10.3.x</b> (REST API v2, signed in with the browser session or a Personal Access Token).</p>
+<p>It also connects to <b>Jira Cloud</b> (<code>*.atlassian.net</code> addresses) with the browser session and handles its differences: a different search endpoint and issues linked to an epic through the Parent field.</p>
+<p>Fields and API responses differ between versions and in Cloud, so some things may behave differently. If they do, please send a compatibility report.</p>
+<h2>If something doesn't work</h2>
+<ol>
+<li>Open Settings → "Connection" → "Connect and check".</li>
+<li>Under "Compatibility report", click "Send to developer": your email program opens with a prepared message. Or click "Copy report" and send it to hello.jtf@icloud.com.</li>
+<li>Add a few words about what is wrong.</li>
+</ol>
+<p>The report contains the Jira version and type, whether you are signed in, the fields found, the number of link types, the extension version and error codes. It contains no Jira address, token, people's names or issue content.</p>
 </body></html>
